@@ -183,7 +183,8 @@ lemma sublevel_factor {R A B s : ℝ} (hBs : 0 ≤ B*s) :
     rw [Real.exp_add, show -B*s = -(B*s) by ring, Real.exp_neg]
     field_simp
   have h₁ : 8*R*Real.exp (B*s)/(Real.exp (-B*s)/2) = 16*R*Real.exp (2*(B*s)) := by
-    rw [mul_div_assoc, e, two_mul]; ring
+    rw [mul_div_assoc, e, two_mul (B*s)]
+    ring
   rw [h₁, mul_div_assoc, e]
   have h₂ : 1 + 16*R*Real.exp (2*(B*s)) ≤ (1+16*R)*Real.exp (2*(B*s)) := by
     have h := Real.one_le_exp (show 0 ≤ 2*(B*s) by linarith)
