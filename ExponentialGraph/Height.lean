@@ -18,8 +18,8 @@ theorem absLogHeight_eq_simple (z : {z : ℂ // IsIntegral ℚ z}) :
     letI : NumberField ℚ⟮(z : ℂ)⟯ := {}
     NumberField.absLogHeight₁ (z : ℂ) =
       Height.logHeight₁ (AdjoinSimple.gen ℚ (z : ℂ)) / (Module.finrank ℚ ℚ⟮(z : ℂ)⟯ : ℝ) := by
-  letI : FiniteDimensional ℚ ℚ⟮(z : ℂ)⟯ := adjoin.finiteDimensional z.property
-  letI : NumberField ℚ⟮(z : ℂ)⟯ := {}
+  let : FiniteDimensional ℚ ℚ⟮(z : ℂ)⟯ := adjoin.finiteDimensional z.property
+  let : NumberField ℚ⟮(z : ℂ)⟯ := {}
   rw [NumberField.absLogHeight₁, NumberField.absMulHeight₁, dite_eq_left z.property,
     Real.log_rpow (Height.mulHeight₁_pos _), Height.logHeight₁_eq_log_mulHeight₁, div_eq_mul_inv,
     mul_comm]

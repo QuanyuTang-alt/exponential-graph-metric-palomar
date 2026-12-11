@@ -41,8 +41,9 @@ automation:
   spend_usd: "not tracked"
   notes: >-
     Doubao and Codex assisted with the Lean formalization of the authors’ proof.
-    Doubao assisted with proof development. Codex checked the quantified statement,
-    its definitions, and the proof dependencies against the supplied manuscript.
+    Doubao assisted with proof development. Codex revised intermediate Lean proofs
+    and checked the quantified statement, its definitions, and its proof dependencies
+    against the supplied manuscript.
 fidelity:
   divergences: >-
     The Lean proof uses rectangular monomial boxes, proves tangent rank by an

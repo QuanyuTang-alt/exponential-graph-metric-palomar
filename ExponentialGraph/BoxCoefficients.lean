@@ -36,7 +36,7 @@ theorem fromBox_coeff {n k : ℕ} {P : MvPolynomial (Vars n) ℚ} (hP : P ∈ bo
         funext j
         apply Fin.ext
         exact (boxExponent_apply f j).symm.trans (congrArg (· j) h.symm)
-      simp [hne, Ne.symm hne]
+      simp [Ne.symm hne]
     · simp
 
 /-- Evaluation becomes a linear combination of the box monomial values. -/

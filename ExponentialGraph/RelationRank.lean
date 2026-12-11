@@ -77,7 +77,7 @@ theorem exists_relation_of_not_independent {n k : ℕ} (γ : AlgebraicTuple n)
     ∃ P : MvPolynomial (Vars n) ℚ, P ∈ boxSpace k ∧ P ≠ 0 ∧ aeval (coordinate γ) P = 0 := by
   classical
   rw [Fintype.linearIndependent_iff] at hl
-  push_neg at hl
+  push Not at hl
   obtain ⟨c, hc, e, hne⟩ := hl
   let P := ∑ d : BoxExponents n k, c d • monomial (boxExponent d) (1 : ℚ)
   have hbox : P ∈ boxSpace k := (boxSpace k).sum_mem
@@ -103,7 +103,7 @@ theorem exists_relation_tangent_ne_zero {n k : ℕ} (γ : AlgebraicTuple n)
   let W := boxSpace k ⊓ T.ker
   obtain ⟨P, hP, hp0, hp⟩ := exists_relation_of_not_independent γ hl
   by_contra hneg
-  push_neg at hneg
+  push Not at hneg
   have hW : ∀ i Q, Q ∈ W → tangent i Q ∈ W := by
     intro i Q hQ
     exact ⟨tangent_mem_box i hQ.1, hneg Q i hQ.1 hQ.2⟩

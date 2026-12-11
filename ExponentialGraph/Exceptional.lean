@@ -176,7 +176,7 @@ lemma near_graph_cover {n k M : ℕ} (hn : 0 < n) (hk : 1 ≤ k) (hM : 1 ≤ M)
       linarith only [h]
     linarith only [hQ, hdQ, h₂.trans (hu.trans hhalf)]
 
-lemma sublevel_factor {R A B s : ℝ} (hR : 0 ≤ R) (hBs : 0 ≤ B*s) :
+lemma sublevel_factor {R A B s : ℝ} (hBs : 0 ≤ B*s) :
     8 * (1 + 8*R*Real.exp (B*s)/(Real.exp (-B*s)/2)) * Real.exp (-(A-B)*s) /
       (Real.exp (-B*s)/2) ≤ 16*(1+16*R)*Real.exp (-(A-4*B)*s) := by
   have e (u : ℝ) : Real.exp u / (Real.exp (-B*s)/2) = 2 * Real.exp (u+B*s) := by
@@ -193,7 +193,8 @@ lemma sublevel_factor {R A B s : ℝ} (hR : 0 ≤ R) (hBs : 0 ≤ B*s) :
     _ = _ := by
       rw [show 8 * ((1+16*R)*Real.exp (2*(B*s))) * (2*Real.exp (-(A-B)*s+B*s)) =
         16*(1+16*R)*(Real.exp (2*(B*s))*Real.exp (-(A-B)*s+B*s)) by ring, ← Real.exp_add]
-      congr 2 <;> ring
+      congr 2
+      ring
 
 lemma measure_finite_cover {X J I : Type*} [MeasurableSpace X] [Fintype I]
     (μ : Measure X) (E : Set X) (F : Finset J) (G : J → I → Set X) (b : ℝ≥0∞)
@@ -270,7 +271,8 @@ theorem exceptional_bounds {n : ℕ} (hn : 0 < n) :
         (h₂ x hx) (h₂ x hx) 0 le_rfl (by simp)).2.2
     obtain ⟨hr,hc'⟩ := hsub (integralBox ℂ c) i (Real.exp (B*s)) (Real.exp (-(A-B)*s))
       (Real.exp (-B*s)/2) (Real.exp_pos _) (Real.exp_nonneg _) (by positivity) hdd
-    have hb := mul_le_mul_left (ENNReal.ofReal_le_ofReal (sublevel_factor (A := A) (B := B) (s := s) hR (mul_nonneg hB (by positivity)))) K
+    have hb := mul_le_mul_left (ENNReal.ofReal_le_ofReal
+      (sublevel_factor (R := R) (A := A) (B := B) (s := s) (mul_nonneg hB (by positivity)))) K
     exact ⟨hr.trans hb, hc'.trans hb⟩
   have htotal (hct : (F.card : ℝ) ≤ Real.exp (countLoss n C*s)) :
       (F.card : ℝ≥0∞)*Fintype.card (Fin n)*d ≤

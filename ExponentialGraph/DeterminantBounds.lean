@@ -11,12 +11,12 @@ namespace ExponentialGraph
 open Matrix Finset Equiv
 
 private theorem abv_det_term_le {K I : Type*} [Field K] [Fintype I] [DecidableEq I]
-    (v : AbsoluteValue K ℝ) (A : Matrix I I K) (B : I → ℝ)
-    (hB : ∀ i, 0 ≤ B i) (hA : ∀ i j, v (A i j) ≤ B i) (σ : Perm I) :
-    v (Perm.sign σ • ∏ i, A (σ i) i) ≤ ∏ i, B i := by
+    (v : AbsoluteValue K ℝ) (A : Matrix I I K) (B : I → NNReal)
+    (hA : ∀ i j, v (A i j) ≤ B i) (σ : Perm I) :
+    v (Perm.sign σ • ∏ i, A (σ i) i) ≤ ∏ i, (B i : ℝ) := by
   rw [v.map_units_int_smul, v.map_prod]
   exact (Finset.prod_le_prod₀ (fun _ _ ↦ v.nonneg _) (fun i _ ↦ hA (σ i) i)).trans_eq
-    (Equiv.prod_comp σ B)
+    (Equiv.prod_comp σ (fun i ↦ (B i : ℝ)))
 
 /-- The ordinary triangle inequality costs a factorial in the local estimate. -/
 theorem abv_det_le_rowBounds {K I : Type*} [Field K] [Fintype I] [DecidableEq I]
@@ -26,7 +26,8 @@ theorem abv_det_le_rowBounds {K I : Type*} [Field K] [Fintype I] [DecidableEq I]
   rw [Matrix.det_apply]
   calc
     _ ≤ ∑ σ : Perm I, v (Perm.sign σ • ∏ i, A (σ i) i) := v.sum_le _ _
-    _ ≤ ∑ _σ : Perm I, ∏ i, B i := Finset.sum_le_sum (fun σ _ ↦ abv_det_term_le v A B hB hA σ)
+    _ ≤ ∑ _σ : Perm I, ∏ i, B i :=
+      Finset.sum_le_sum (fun σ _ ↦ abv_det_term_le v A (fun i ↦ ⟨B i, hB i⟩) hA σ)
     _ = _ := by simp [Fintype.card_perm, nsmul_eq_mul]
 
 /-- At a nonarchimedean absolute value the same estimate has no factorial. -/
@@ -35,6 +36,6 @@ theorem nonarch_det_le_rowBounds {K I : Type*} [Field K] [Fintype I] [DecidableE
     (hB : ∀ i, 0 ≤ B i) (hA : ∀ i j, v (A i j) ≤ B i) :
     v A.det ≤ ∏ i, B i := by
   rw [Matrix.det_apply]
-  exact (hv.apply_sum_univ_le).trans (ciSup_le (abv_det_term_le v A B hB hA))
+  exact (hv.apply_sum_univ_le).trans (ciSup_le (abv_det_term_le v A (fun i ↦ ⟨B i, hB i⟩) hA))
 
 end ExponentialGraph

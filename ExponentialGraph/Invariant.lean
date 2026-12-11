@@ -21,10 +21,10 @@ private theorem coeff_add_single_eq_zero_of_eigen {n : ℕ} (i : Fin n)
     (e : Vars n →₀ ℕ) (he : e (Sum.inr i) ≠ b) : P.coeff e = 0 := by
   classical
   let f : ℕ → Vars n →₀ ℕ := fun t ↦ e + Finsupp.single (Sum.inl i) t
-  have hdiag (t : ℕ) : f t (Sum.inr i) = e (Sum.inr i) := by simp [f, Finsupp.single_apply]
+  have hdiag (t : ℕ) : f t (Sum.inr i) = e (Sum.inr i) := by simp [f]
   have hstep (t : ℕ) : f t + Finsupp.single (Sum.inl i) 1 = f (t + 1) := by
     ext j
-    by_cases hj : j = Sum.inl i <;> simp [f, Finsupp.single_apply, hj, add_assoc]
+    by_cases hj : j = Sum.inl i <;> simp [f, hj, add_assoc]
   have hrec (t : ℕ) : P.coeff (f (t + 1)) = 0 → P.coeff (f t) = 0 := by
     intro hz
     have hc := congrArg (fun Q : MvPolynomial (Vars n) ℚ ↦ Q.coeff (f t)) h

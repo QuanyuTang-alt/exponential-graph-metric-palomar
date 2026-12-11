@@ -39,24 +39,16 @@ theorem metric_simultaneous_approximation (n : ℕ) (hn : 0 < n) :
       exact ⟨j, fun i ↦ (abs_le.mp (by simpa only [Real.norm_eq_abs] using (norm_le_pi_norm x i).trans hj)).1,
         fun i ↦ (abs_le.mp (by simpa only [Real.norm_eq_abs] using (norm_le_pi_norm x i).trans hj)).2⟩
     apply ae_graph_bound_of_exceptional volume hn realEmbed (fun j ↦ realCube n j)
-      (fun _ ↦ measurableSet_Icc) hcover A hA (boxClass hn) hp hk
+      hcover A hA (boxClass hn) hp hk
     intro j
     obtain ⟨K,hK,hh⟩ := hE j (Nat.cast_nonneg j)
     exact ⟨2*j,K,hK,fun a b hb ↦ (hh a b (by exact_mod_cast Nat.succ_le_succ hb)).1⟩
   · let S : ℕ → Set (Fin n → ℂ) := fun j ↦ {x | inCube j x}
-    have hS (j : ℕ) : MeasurableSet (S j) := by
-      have he : S j = (⋂ i : Fin n, {x : Fin n → ℂ | |(x i).re| ≤ (j:ℝ)}) ∩
-          (⋂ i : Fin n, {x : Fin n → ℂ | |(x i).im| ≤ (j:ℝ)}) := by
-        ext x
-        simp [S,inCube]
-      rw [he]
-      exact (MeasurableSet.iInter fun i ↦ measurableSet_le (by fun_prop) measurable_const).inter
-        (MeasurableSet.iInter fun i ↦ measurableSet_le (by fun_prop) measurable_const)
     have hcover (x : Fin n → ℂ) : ∃ j : ℕ, x ∈ S j := by
       obtain ⟨j,hj⟩ := exists_nat_ge ‖x‖
       exact ⟨j, fun i ↦ (Complex.abs_re_le_norm _).trans ((norm_le_pi_norm x i).trans hj),
         fun i ↦ (Complex.abs_im_le_norm _).trans ((norm_le_pi_norm x i).trans hj)⟩
-    apply ae_graph_bound_of_exceptional volume hn id S hS hcover A hA (boxClass hn) hp hk
+    apply ae_graph_bound_of_exceptional volume hn id S hcover A hA (boxClass hn) hp hk
     intro j
     obtain ⟨K,hK,hh⟩ := hE j (Nat.cast_nonneg j)
     exact ⟨2*j,K,hK,fun a b hb ↦ (hh a b (by exact_mod_cast Nat.succ_le_succ hb)).2⟩

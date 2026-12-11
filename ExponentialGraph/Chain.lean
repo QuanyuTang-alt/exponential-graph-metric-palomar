@@ -50,7 +50,7 @@ theorem hasDerivAt_eval_graph {n : ℕ} (x : Fin n → ℂ) (i : Fin n) (t : ℝ
           simpa only [id_eq] using
             ((hasDerivAt_id (t : ℂ)).add_const ((x i).im * Complex.I)).comp_ofReal
         · simp only [tangent, pderiv_X_of_ne (Sum.inl_injective.ne h), pderiv_X_of_ne (Sum.inl_ne_inr),
-            mul_zero, add_zero, eval_X, eval_zero]
+            mul_zero, add_zero, eval_X]
           change HasDerivAt (fun s : ℝ ↦ Function.update x i ((s : ℂ) + (x i).im * Complex.I) l) 0 t
           simpa only [Function.update_of_ne h] using (hasDerivAt_const t (x l))
       | inr l =>
@@ -62,7 +62,7 @@ theorem hasDerivAt_eval_graph {n : ℕ} (x : Fin n → ℂ) (i : Fin n) (t : ℝ
             (Complex.exp (Function.update x i ((t : ℂ) + (x i).im * Complex.I) i)) t
           simpa only [Function.update_self] using exp_deriv_real ((x i).im * Complex.I) t
         · simp only [tangent, pderiv_X_of_ne (Sum.inr_ne_inl), pderiv_X_of_ne (Sum.inr_injective.ne h),
-            mul_zero, add_zero, eval_X, eval_zero]
+            mul_zero, add_zero, eval_X]
           change HasDerivAt (fun s : ℝ ↦ Complex.exp (Function.update x i ((s : ℂ) + (x i).im * Complex.I) l)) 0 t
           simpa only [Function.update_of_ne h] using (hasDerivAt_const t (Complex.exp (x l)))
     simpa only [tangent_mul, eval_mul, eval_add] using hp.fun_mul hx

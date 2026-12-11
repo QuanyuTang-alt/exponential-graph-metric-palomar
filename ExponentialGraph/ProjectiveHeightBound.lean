@@ -25,7 +25,7 @@ private theorem finite_iSup_support {K ι : Type*} [Field K] [NumberField K] [Fi
     {x : ι → K} (hx : x ≠ 0) :
     (fun v : FinitePlace K ↦ ⨆ i, v (x i)).HasFiniteMulSupport := by
   obtain ⟨i₀, hi₀⟩ := Function.ne_iff.mp hx
-  letI : Nonempty ι := ⟨i₀⟩
+  let : Nonempty ι := ⟨i₀⟩
   let S : Set ι := {i | x i ≠ 0}
   have hS : S.Finite := Set.toFinite _
   refine (hS.biUnion (fun i hi ↦ FinitePlace.hasFiniteMulSupport hi)).subset ?_

@@ -35,7 +35,7 @@ lemma joinRI_cube {n : ℕ} {R : ℝ} {x y : Fin n → ℝ} :
     inCube R (joinRI x y) ↔ x ∈ realCube n R ∧ y ∈ realCube n R := by
   simp only [inCube, joinRI, Complex.add_re, Complex.add_im, Complex.ofReal_re,
     Complex.ofReal_im, Complex.mul_re, Complex.mul_im, Complex.I_re, Complex.I_im,
-    mul_zero, mul_one, zero_mul, sub_zero, add_zero, zero_add, realCube, mem_Icc, Pi.le_def,
+    mul_zero, mul_one, sub_zero, add_zero, zero_add, realCube, mem_Icc, Pi.le_def,
     abs_le, forall_and]
 
 lemma realEmbed_cube {n : ℕ} {R : ℝ} (hR : 0 ≤ R) (x : Fin n → ℝ) :

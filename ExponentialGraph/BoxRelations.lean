@@ -25,7 +25,7 @@ noncomputable def boxMonomial {n k : ℕ} (γ : AlgebraicTuple n) (e : BoxExpone
 
 /-- The number of monomials in a box is the product of its side lengths. -/
 theorem card_boxExponents (n k : ℕ) : Fintype.card (BoxExponents n k) = k ^ (2 * n) := by
-  simp [Fintype.card_fun, two_mul]
+  simp [two_mul]
 
 private theorem one_box_independent {n : ℕ} (γ : AlgebraicTuple n) :
     LinearIndependent ℚ (boxMonomial (k := 1) γ) := by
@@ -34,8 +34,7 @@ private theorem one_box_independent {n : ℕ} (γ : AlgebraicTuple n) :
   intro g hg i
   have hmon : boxMonomial γ i = 1 := by
     unfold boxMonomial
-    have hzero (j : Vars n) : (i j : ℕ) = 0 := by have := (i j).isLt; omega
-    simp [hzero]
+    simp
   have hsum : ∑ j, g j • boxMonomial γ j = g i • boxMonomial γ i := by
     apply Finset.sum_eq_single i
     · intro j _ hj

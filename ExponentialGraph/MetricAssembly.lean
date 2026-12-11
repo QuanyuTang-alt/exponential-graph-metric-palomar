@@ -24,12 +24,11 @@ and degree times maximum height do not exceed that scale. -/
     (tupleDegree γ : ℝ) * maxHeight γ ≤ (b + 1 : ℝ) ∧
     graphError (Z x) γ < Real.exp (-A * (a + 1 : ℝ) * (b + 1 : ℝ))}
 
-/-- A mathematical assembly lemma for any measurable exhaustion. It retains
-all algebraic tuples and all real height parameters, given the estimates
-on the specified exceptional sets. -/
+/-- Bounds on the outer measures of exceptional sets over a countable cover
+give an almost-everywhere bound for all algebraic tuples and all real scales. -/
 theorem ae_graph_bound_of_exceptional {X : Type*} [MeasurableSpace X]
     (ν : Measure X) {n : ℕ} (hn : 0 < n) (Z : X → Fin n → ℂ)
-    (S : ℕ → Set X) (hS : ∀ j, MeasurableSet (S j)) (hcover : ∀ x, ∃ j, x ∈ S j)
+    (S : ℕ → Set X) (hcover : ∀ x, ∃ j, x ∈ S j)
     (A : ℝ) (hA : 0 < A) (k : AlgebraicTuple n → ℕ)
     (hkpos : ∀ γ, 0 < k γ)
     (hk : ∀ γ, k γ ^ (2 * n) ≤ (2 * n).factorial * tupleDegree γ)
@@ -48,12 +47,12 @@ theorem ae_graph_bound_of_exceptional {X : Type*} [MeasurableSpace X]
     have hb a b : ν (E a b) ≤ K * ENNReal.ofReal
         (Real.exp (-2 * (a + 1 : ℝ) * (b + 1 : ℝ))) := by
       by_cases hj : J₀ ≤ b
-      · simpa only [E, if_pos hj] using h a b hj
+      · simpa only [E, ite_eq_left hj] using h a b hj
       · simp [E, hj]
     filter_upwards [ae_double_tail ν E K hK hb] with x hx
     obtain ⟨J, hJ⟩ := hx
     refine ⟨max J J₀, fun a b hb' ↦ ?_⟩
-    simpa only [E, if_pos ((le_max_right J J₀).trans hb')] using
+    simpa only [E, ite_eq_left ((le_max_right J J₀).trans hb')] using
       hJ a b ((le_max_left J J₀).trans hb')
   filter_upwards [ae_all_iff.mpr htail] with x hx
   obtain ⟨j, hj⟩ := hcover x

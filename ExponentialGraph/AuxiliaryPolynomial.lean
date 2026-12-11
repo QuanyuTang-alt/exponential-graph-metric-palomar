@@ -138,7 +138,7 @@ theorem exists_auxiliary_polynomial {n : ℕ} (hn : 0 < n) : ∃ C : ℝ, 1 ≤ 
       | inr e => exact (e j).isLt.le
     have hval : aeval (coordinate γ) (tangent i P) = ∑ e, (a e : K) * ∏ j, coordinate γ j ^ f e j := by
       rw [show P = ∑ e : J, monomial (boxExponent e) (c e : ℚ) from rfl, tangent_sum]
-      simp only [tangent_monomial, map_sum, map_add, map_nsmul, nsmul_eq_mul, aeval_monomial,
+      simp only [tangent_monomial, map_sum, map_add, nsmul_eq_mul, aeval_monomial,
         map_mul, map_intCast, map_natCast, Fintype.sum_sum_type,
         f, a, Sum.elim_inl, Sum.elim_inr, Int.cast_mul, Int.cast_natCast, boxExponent_apply,
         ← mul_assoc, Finset.sum_add_distrib]
