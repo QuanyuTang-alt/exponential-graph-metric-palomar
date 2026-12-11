@@ -1,0 +1,56 @@
+version: "v0.4"
+project:
+  name: "Metric Simultaneous Approximation on the Exponential Graph"
+  description: >-
+    A Lean 4 proof of an almost-everywhere quantitative lower bound on simultaneous
+    approximation of the real and complex exponential graphs by tuples of complex
+    algebraic numbers, in terms of joint field degree and maximum absolute
+    logarithmic Weil height. One dimension-dependent constant applies to both cases.
+  authors:
+    - "Quanyu Tang"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Quanyu Tang"
+classification:
+  arxiv: ["math.NT", "math.LO"]
+  msc2020: ["11J83", "11J91", "03B35"]
+sources:
+  - title: "Metric Simultaneous Approximation on the Exponential Graph"
+    authors: ["Quanyu Tang", "Lei Wu", "Shenhao Xu"]
+    type: "paper"
+    relationship: "formalizes"
+    note: "The authors’ supplied manuscript, main theorem and its proof; no public identifier is asserted."
+status:
+  scope: >-
+    The entire main theorem, with both Lebesgue-almost-everywhere assertions and a
+    shared constant, is proved. The subsequent Waldschmidt reformulation is not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+    - method: "agent"
+      models: ["Doubao"]
+      framework: "Doubao AI assistant"
+      tool_setup: "Lean 4, Lake, and the pinned Mathlib checkout, operated locally using the command line."
+      prompting_notes: "Formalize the authors’ supplied proof with no added mathematical hypotheses."
+  spend_usd: "not tracked"
+  notes: "The user supplied the authors’ informal proof; the Doubao AI assistant developed and checked the Lean code."
+fidelity:
+  divergences: >-
+    The proof uses rectangular boxes of monomials in place of total-degree spaces,
+    with different intermediate constants. This does not change the quantified
+    theorem. The original manuscript is not distributed in the repository.
+review:
+  status: "self-assessed"
+  reviewers: ["Doubao AI assistant"]
+  notes: "The formalizer compared the statement against the supplied manuscript. No independent human or Palomar review is claimed."
+alignment:
+  namespace: "ExponentialGraph"
+  statements:
+    - source: "Main theorem (thm:main)"
+      lean: "ExponentialGraph.metric_simultaneous_approximation"
+      module: "Solution"
+      status: "proved"
+      note: "Preserves the joint field degree, absolute height normalization, real height parameter, and single constant for both carriers."
+acknowledgements: "Lean and Mathlib contributors; Palomar Registry and its starter repository; LeanAutoformalizationSkills."
