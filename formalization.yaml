@@ -26,7 +26,7 @@ status:
     shared constant, is proved. The subsequent Waldschmidt reformulation is not formalized.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: []
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
 automation:
   methods:
     - method: "agent"
