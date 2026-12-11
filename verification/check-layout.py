@@ -1,5 +1,6 @@
 """Check the local submission layout without running Lean or fetching dependencies."""
 import json
+import os
 from pathlib import Path
 import re
 
@@ -16,21 +17,26 @@ require(config == {
     'theorem_names': [target], 'definition_names': [],
     'permitted_axioms': ['propext', 'Classical.choice', 'Quot.sound'],
 }, 'Unexpected Comparator configuration')
-paths = [root / 'Challenge.lean', root / 'Solution.lean', root / 'ExponentialGraph.lean',
-         *sorted((root / 'ExponentialGraph').glob('*.lean')), root / 'verification/Axioms.lean']
+paths = []
+for directory, subdirs, files in os.walk(root):
+    subdirs[:] = [name for name in subdirs if name not in {'.git', '.lake'}]
+    paths.extend(Path(directory) / name for name in files if name.endswith('.lean'))
 texts = {}
-for path in paths:
-    require(not path.is_symlink(), f'Symbolic link: {path.name}')
-    data = path.read_bytes()
-    text = data.decode('utf-8')
-    require(text.splitlines()[0] == 'module', f'Missing module header: {path.name}')
-    require(len(text.splitlines()) <= 10_000, f'Lean source too long: {path.name}')
-    texts[path.name] = text
+for path in sorted(paths):
+    name = path.relative_to(root).as_posix()
+    require(not path.is_symlink(), f'Symbolic link: {name}')
+    text = path.read_text(encoding='utf-8')
+    if path.name != 'lakefile.lean':
+        require(text.splitlines()[:1] == ['module'], f'Missing module header: {name}')
+    require(len(text.splitlines()) <= 10_000, f'Lean source too long: {name}')
+    texts[name] = text
 challenge = texts['Challenge.lean']
-require(len(challenge.splitlines()) <= 1000 and len(challenge.encode()) <= 102400, 'Challenge too large')
-require(all(m.startswith('Mathlib.') for m in re.findall(r'^public import (\S+)', challenge, re.M)),
+require(len(challenge.splitlines()) <= 1000 and (root / 'Challenge.lean').stat().st_size <= 102400,
+        'Challenge too large')
+imports = re.findall(r'^[ \t]*(?:(?:public|meta|all)[ \t]+)*import[ \t]+([^\n]+)', challenge, re.M)
+require(all(m.startswith('Mathlib.') for line in imports for m in line.partition('--')[0].split()),
         'Unexpected Challenge import')
-require(re.findall(r'^[ \t]*sorry[ \t]*$', challenge, re.M) == ['  sorry'], 'Expected one Challenge hole')
+require(len(re.findall(r'^[ \t]*sorry[ \t]*$', challenge, re.M)) == 1, 'Expected one Challenge hole')
 for name, text in texts.items():
     if name == 'Challenge.lean':
         continue

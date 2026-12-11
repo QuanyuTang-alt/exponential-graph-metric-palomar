@@ -1,6 +1,6 @@
 name = "exponential_graph_metric"
 version = "0.1.0"
-defaultTargets = ["Solution"]
+defaultTargets = ["ExponentialGraph"]
 
 [[require]]
 name = "mathlib"

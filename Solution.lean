@@ -10,7 +10,8 @@ namespace ExponentialGraph
 open MeasureTheory Set
 open scoped ENNReal
 
-/-- The main theorem, with a single constant for both the real and complex cases. -/
+/-- Theorem 1 of the manuscript. A single positive constant works in the
+given dimension for both Lebesgue measures and all complex algebraic approximants. -/
 theorem metric_simultaneous_approximation (n : ℕ) (hn : 0 < n) :
     ∃ c : ℝ, 0 < c ∧
       (∀ᵐ x : Fin n → ℝ ∂volume, ∃ M₀ : ℕ, 1 ≤ M₀ ∧

@@ -8,6 +8,8 @@ project:
     logarithmic Weil height. One dimension-dependent constant applies to both cases.
   authors:
     - "Quanyu Tang"
+    - "Lei Wu"
+    - "Shenhao Xu"
   license: "Apache-2.0"
   responsible_maintainers:
     - "Quanyu Tang"
@@ -19,32 +21,42 @@ sources:
     authors: ["Quanyu Tang", "Lei Wu", "Shenhao Xu"]
     type: "paper"
     relationship: "formalizes"
-    note: "The authors’ supplied manuscript, main theorem and its proof; no public identifier is asserted."
+    location: "Theorem 1 (thm:main), equation (1), in the authors’ manuscript 5.3_v2.tex"
+    note: "SHA-256 of the supplied TeX file: 70b957a554295689c59cdc7cb78a4c4c675b13433d31ba75468d3e4eac8c1599."
 status:
   scope: >-
     The entire main theorem, with both Lebesgue-almost-everywhere assertions and a
-    shared constant, is proved. The subsequent Waldschmidt reformulation is not formalized.
+    shared constant, is proved. The comparison target is Theorem 1. The manuscript
+    derives Waldschmidt’s Conjecture 5.3 from this theorem as a corollary.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
 automation:
   methods:
     - method: "agent"
-      models: ["Doubao"]
-      framework: "Doubao AI assistant"
+      models: ["Doubao", "Codex"]
+      framework: "Doubao and OpenAI Codex"
       tool_setup: "Lean 4, Lake, and the pinned Mathlib checkout, operated locally using the command line."
       prompting_notes: "Formalize the authors’ supplied proof with no added mathematical hypotheses."
   spend_usd: "not tracked"
-  notes: "The user supplied the authors’ informal proof; the Doubao AI assistant developed and checked the Lean code."
+  notes: >-
+    Doubao and Codex assisted with the Lean formalization of the authors’ proof.
+    Doubao assisted with proof development. Codex checked the quantified statement,
+    its definitions, and the proof dependencies against the supplied manuscript.
 fidelity:
   divergences: >-
-    The proof uses rectangular boxes of monomials in place of total-degree spaces,
-    with different intermediate constants. This does not change the quantified
-    theorem. The original manuscript is not distributed in the repository.
+    The Lean proof uses rectangular monomial boxes, proves tangent rank by an
+    algebraic invariant-subspace argument, and obtains a small integral relation
+    by counting lattice points. These steps give different intermediate constants.
+    Real and complex measure estimates use coordinate cubes. The final bound has
+    the manuscript’s exponent, height normalization, and quantifier order.
 review:
   status: "self-assessed"
-  reviewers: ["Doubao AI assistant"]
-  notes: "The formalizer compared the statement against the supplied manuscript. No independent human or Palomar review is claimed."
+  reviewers: ["Doubao", "Codex"]
+  notes: >-
+    Automated statement and proof review. Codex checked the joint field degree,
+    absolute height, supremum norm, both Lebesgue measures, and the scope of the
+    constant and threshold against Theorem 1.
 alignment:
   namespace: "ExponentialGraph"
   statements:

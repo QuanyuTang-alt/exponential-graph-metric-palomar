@@ -6,8 +6,10 @@ public import Mathlib.Analysis.Complex.Exponential
 
 /-! # Metric simultaneous approximation on the exponential graph
 
-Standalone statement of the manuscript's main theorem for Comparator.
-The deliberate proof hole is not imported by the proof development.
+Theorem 1 (`thm:main`) of *Metric Simultaneous Approximation on the
+Exponential Graph*, by Quanyu Tang, Lei Wu, and Shenhao Xu. This module gives
+Comparator the statement in terms of Mathlib's absolute logarithmic Weil
+height, its Lebesgue measures, and the supremum norm on finite tuples.
 -/
 
 @[expose] public section
@@ -38,7 +40,9 @@ noncomputable def graphError {n : ℕ} (x : Fin n → ℂ) (γ : AlgebraicTuple 
 
 open MeasureTheory
 
-/-- The main theorem, with a single constant for both the real and complex cases. -/
+/-- A single positive constant depending on the dimension works over both
+`ℝ` and `ℂ`. Almost every point in each space has an integer threshold that
+works for every complex algebraic approximant and every admissible real scale. -/
 theorem metric_simultaneous_approximation (n : ℕ) (hn : 0 < n) :
     ∃ c : ℝ, 0 < c ∧
       (∀ᵐ x : Fin n → ℝ ∂volume, ∃ M₀ : ℕ, 1 ≤ M₀ ∧
