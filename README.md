@@ -10,7 +10,7 @@ Let $`n`$ be a positive integer. For a real or complex tuple $`x`$, write
 
 For an algebraic tuple $`\gamma\in\overline{\mathbb{Q}}^{\,2n}`$, let $`d(\gamma)=[\mathbb{Q}(\gamma_1,\ldots,\gamma_{2n}):\mathbb{Q}]`$ be its joint field degree. Write $`h_{\max}(\gamma)=\max_j h(\gamma_j)`$, where $`h`$ is the absolute logarithmic Weil height.
 
-There exists a constant $`c_n>0`$ with the following property for both $`\mathbb{F}=\mathbb{R}`$ and $`\mathbb{F}=\mathbb{C}`$. For Lebesgue-almost every $`x\in\mathbb{F}^n`$ there is an integer $`M_0(x)\ge 1`$ such that, for every algebraic tuple $`\gamma`$ as above and every real $`\mu`$ satisfying
+There exists a positive constant $`c_n`$ with the following property for both $`\mathbb{F}=\mathbb{R}`$ and $`\mathbb{F}=\mathbb{C}`$. For Lebesgue-almost every $`x\in\mathbb{F}^n`$ there is an integer $`M_0(x)\ge 1`$ such that, for every algebraic tuple $`\gamma`$ as above and every real $`\mu`$ satisfying
 
 ```math
 \mu \ge \max\bigl\{M_0(x),\, d(\gamma),\, d(\gamma) h_{\max}(\gamma)\bigr\},
