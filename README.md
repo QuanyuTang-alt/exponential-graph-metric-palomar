@@ -1,4 +1,4 @@
-**Quanyu Tang, Lei Wu, and Shenhao Xu** are the authors of *Metric Simultaneous Approximation on the Exponential Graph* and its Lean formalization. Doubao and Codex assisted with the formalization.
+**Quanyu Tang, Lei Wu, and Shenhao Xu** are the authors of *A metric conjecture of Waldschmidt on the exponential graph* and its Lean formalization. Doubao and Codex assisted with the formalization.
 
 ## Main theorem
 
